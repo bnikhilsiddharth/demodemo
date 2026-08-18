@@ -1,0 +1,642 @@
+{
+  "generatedBy": "scripts/prep_assets.py",
+  "note": "nativePx is the real photographed resolution; masterPx is the Lanczos-upscaled zoom source. The viewer caps magnification from these numbers so it never shows interpolation mush. Replace the plates in assets/ with true high-resolution files and re-run to lift the cap.",
+  "displayH": 900,
+  "masterH": 1800,
+  "garments": {
+    "elephant-grace": {
+      "slug": "elephant-grace",
+      "views": {
+        "front": {
+          "display": "/garments/elephant-grace-front@1x.webp",
+          "master": "/garments/elephant-grace-front@2x.webp",
+          "plate": "/garments/elephant-grace-front-plate@2x.webp",
+          "nativePx": [
+            380,
+            898
+          ],
+          "masterPx": [
+            762,
+            1800
+          ],
+          "macros": [
+            {
+              "n": 1,
+              "label": "bodice elephant",
+              "caption": "the bodice elephant, drawn in a single unbroken outline",
+              "src": "/garments/elephant-grace-front-macro-1@1x.webp",
+              "nativePx": [
+                179,
+                216
+              ],
+              "px": [
+                448,
+                540
+              ],
+              "focus": [
+                0.475,
+                0.39
+              ],
+              "box": [
+                0.24,
+                0.27,
+                0.71,
+                0.51
+              ]
+            },
+            {
+              "n": 2,
+              "label": "hem elephant, left",
+              "caption": "hem elephant and lotus stems, hand-painted over two days",
+              "src": "/garments/elephant-grace-front-macro-2@1x.webp",
+              "nativePx": [
+                122,
+                170
+              ],
+              "px": [
+                305,
+                425
+              ],
+              "focus": [
+                0.19,
+                0.845
+              ],
+              "box": [
+                0.03,
+                0.75,
+                0.35,
+                0.94
+              ]
+            },
+            {
+              "n": 3,
+              "label": "hem elephant, right",
+              "caption": "its pair on the right leg, above the temple-step border",
+              "src": "/garments/elephant-grace-front-macro-3@1x.webp",
+              "nativePx": [
+                137,
+                170
+              ],
+              "px": [
+                342,
+                425
+              ],
+              "focus": [
+                0.68,
+                0.845
+              ],
+              "box": [
+                0.5,
+                0.75,
+                0.86,
+                0.94
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "lotus-flow": {
+      "slug": "lotus-flow",
+      "views": {
+        "back": {
+          "display": "/garments/lotus-flow-back@1x.webp",
+          "master": "/garments/lotus-flow-back@2x.webp",
+          "plate": "/garments/lotus-flow-back-plate@2x.webp",
+          "nativePx": [
+            533,
+            740
+          ],
+          "masterPx": [
+            1296,
+            1800
+          ],
+          "macros": [
+            {
+              "n": 1,
+              "label": "corset lacing",
+              "caption": "the corset lacing, finished by hand at the eyelets",
+              "src": "/garments/lotus-flow-back-macro-1@1x.webp",
+              "nativePx": [
+                181,
+                229
+              ],
+              "px": [
+                452,
+                572
+              ],
+              "focus": [
+                0.5,
+                0.275
+              ],
+              "box": [
+                0.33,
+                0.12,
+                0.67,
+                0.43
+              ]
+            },
+            {
+              "n": 2,
+              "label": "hem border, left",
+              "caption": "hem border carried around the back of the leg",
+              "src": "/garments/lotus-flow-back-macro-2@1x.webp",
+              "nativePx": [
+                202,
+                141
+              ],
+              "px": [
+                504,
+                352
+              ],
+              "focus": [
+                0.4,
+                0.805
+              ],
+              "box": [
+                0.21,
+                0.71,
+                0.59,
+                0.9
+              ]
+            },
+            {
+              "n": 3,
+              "label": "waist tie",
+              "caption": "the drawstring waist, tied at the back",
+              "src": "/garments/lotus-flow-back-macro-3@1x.webp",
+              "nativePx": [
+                149,
+                119
+              ],
+              "px": [
+                373,
+                298
+              ],
+              "focus": [
+                0.5,
+                0.44
+              ],
+              "box": [
+                0.36,
+                0.36,
+                0.64,
+                0.52
+              ]
+            }
+          ]
+        },
+        "front": {
+          "display": "/garments/lotus-flow-front@1x.webp",
+          "master": "/garments/lotus-flow-front@2x.webp",
+          "plate": "/garments/lotus-flow-front-plate@2x.webp",
+          "nativePx": [
+            530,
+            740
+          ],
+          "masterPx": [
+            1289,
+            1800
+          ],
+          "macros": [
+            {
+              "n": 1,
+              "label": "corset lotus",
+              "caption": "the corset lotus, the smallest painting on the piece",
+              "src": "/garments/lotus-flow-front-macro-1@1x.webp",
+              "nativePx": [
+                159,
+                177
+              ],
+              "px": [
+                397,
+                442
+              ],
+              "focus": [
+                0.51,
+                0.26
+              ],
+              "box": [
+                0.36,
+                0.14,
+                0.66,
+                0.38
+              ]
+            },
+            {
+              "n": 2,
+              "label": "palazzo bloom",
+              "caption": "an open lotus at full stretch across the palazzo",
+              "src": "/garments/lotus-flow-front-macro-2@1x.webp",
+              "nativePx": [
+                154,
+                185
+              ],
+              "px": [
+                385,
+                462
+              ],
+              "focus": [
+                0.385,
+                0.665
+              ],
+              "box": [
+                0.24,
+                0.54,
+                0.53,
+                0.79
+              ]
+            },
+            {
+              "n": 3,
+              "label": "hem border",
+              "caption": "the woven-look hem border, painted freehand in rose and green",
+              "src": "/garments/lotus-flow-front-macro-3@1x.webp",
+              "nativePx": [
+                254,
+                111
+              ],
+              "px": [
+                636,
+                278
+              ],
+              "focus": [
+                0.5,
+                0.805
+              ],
+              "box": [
+                0.26,
+                0.73,
+                0.74,
+                0.88
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "mogra-moon": {
+      "slug": "mogra-moon",
+      "views": {
+        "front": {
+          "display": "/garments/mogra-moon-front@1x.webp",
+          "master": "/garments/mogra-moon-front@2x.webp",
+          "plate": "/garments/mogra-moon-front-plate@2x.webp",
+          "nativePx": [
+            440,
+            745
+          ],
+          "masterPx": [
+            1063,
+            1800
+          ],
+          "macros": [
+            {
+              "n": 1,
+              "label": "shoulder sprig",
+              "caption": "a mogra sprig at the shoulder, olive on ivory",
+              "src": "/garments/mogra-moon-front-macro-1@1x.webp",
+              "nativePx": [
+                132,
+                179
+              ],
+              "px": [
+                330,
+                448
+              ],
+              "focus": [
+                0.64,
+                0.25
+              ],
+              "box": [
+                0.49,
+                0.13,
+                0.79,
+                0.37
+              ]
+            },
+            {
+              "n": 2,
+              "label": "jasmine spray",
+              "caption": "jasmine in flower, painted stem by stem",
+              "src": "/garments/mogra-moon-front-macro-2@1x.webp",
+              "nativePx": [
+                171,
+                223
+              ],
+              "px": [
+                428,
+                558
+              ],
+              "focus": [
+                0.265,
+                0.72
+              ],
+              "box": [
+                0.07,
+                0.57,
+                0.46,
+                0.87
+              ]
+            },
+            {
+              "n": 3,
+              "label": "marigold border",
+              "caption": "the marigold hem border, closing the piece",
+              "src": "/garments/mogra-moon-front-macro-3@1x.webp",
+              "nativePx": [
+                264,
+                119
+              ],
+              "px": [
+                661,
+                298
+              ],
+              "focus": [
+                0.41,
+                0.85
+              ],
+              "box": [
+                0.11,
+                0.77,
+                0.71,
+                0.93
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "peacock-dream": {
+      "slug": "peacock-dream",
+      "views": {
+        "back": {
+          "display": "/garments/peacock-dream-back@1x.webp",
+          "master": "/garments/peacock-dream-back@2x.webp",
+          "plate": "/garments/peacock-dream-back-plate@2x.webp",
+          "nativePx": [
+            535,
+            740
+          ],
+          "masterPx": [
+            1301,
+            1800
+          ],
+          "macros": [
+            {
+              "n": 1,
+              "label": "corset lacing",
+              "caption": "the laced back of the corset, in sage linen",
+              "src": "/garments/peacock-dream-back-macro-1@1x.webp",
+              "nativePx": [
+                171,
+                230
+              ],
+              "px": [
+                428,
+                575
+              ],
+              "focus": [
+                0.52,
+                0.285
+              ],
+              "box": [
+                0.36,
+                0.13,
+                0.68,
+                0.44
+              ]
+            },
+            {
+              "n": 2,
+              "label": "plumes, left",
+              "caption": "plumes turning around the back of the leg",
+              "src": "/garments/peacock-dream-back-macro-2@1x.webp",
+              "nativePx": [
+                187,
+                208
+              ],
+              "px": [
+                468,
+                520
+              ],
+              "focus": [
+                0.335,
+                0.75
+              ],
+              "box": [
+                0.16,
+                0.61,
+                0.51,
+                0.89
+              ]
+            },
+            {
+              "n": 3,
+              "label": "waist tie",
+              "caption": "the drawstring waist, tied at the back",
+              "src": "/garments/peacock-dream-back-macro-3@1x.webp",
+              "nativePx": [
+                160,
+                118
+              ],
+              "px": [
+                400,
+                295
+              ],
+              "focus": [
+                0.51,
+                0.42
+              ],
+              "box": [
+                0.36,
+                0.34,
+                0.66,
+                0.5
+              ]
+            }
+          ]
+        },
+        "front": {
+          "display": "/garments/peacock-dream-front@1x.webp",
+          "master": "/garments/peacock-dream-front@2x.webp",
+          "plate": "/garments/peacock-dream-front-plate@2x.webp",
+          "nativePx": [
+            528,
+            740
+          ],
+          "masterPx": [
+            1284,
+            1800
+          ],
+          "macros": [
+            {
+              "n": 1,
+              "label": "peacock, head and crest",
+              "caption": "the peacock's head and crest, painted over three days",
+              "src": "/garments/peacock-dream-front-macro-1@1x.webp",
+              "nativePx": [
+                190,
+                208
+              ],
+              "px": [
+                475,
+                520
+              ],
+              "focus": [
+                0.65,
+                0.55
+              ],
+              "box": [
+                0.47,
+                0.41,
+                0.83,
+                0.69
+              ]
+            },
+            {
+              "n": 2,
+              "label": "plume fall",
+              "caption": "the plume fall, each eye laid in separately",
+              "src": "/garments/peacock-dream-front-macro-2@1x.webp",
+              "nativePx": [
+                248,
+                222
+              ],
+              "px": [
+                620,
+                555
+              ],
+              "focus": [
+                0.675,
+                0.74
+              ],
+              "box": [
+                0.44,
+                0.59,
+                0.91,
+                0.89
+              ]
+            },
+            {
+              "n": 3,
+              "label": "feather sprays",
+              "caption": "feather sprays climbing the opposite leg",
+              "src": "/garments/peacock-dream-front-macro-3@1x.webp",
+              "nativePx": [
+                195,
+                236
+              ],
+              "px": [
+                488,
+                590
+              ],
+              "focus": [
+                0.275,
+                0.7
+              ],
+              "box": [
+                0.09,
+                0.54,
+                0.46,
+                0.86
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "sun-temple": {
+      "slug": "sun-temple",
+      "views": {
+        "front": {
+          "display": "/garments/sun-temple-front@1x.webp",
+          "master": "/garments/sun-temple-front@2x.webp",
+          "plate": "/garments/sun-temple-front-plate@2x.webp",
+          "nativePx": [
+            380,
+            878
+          ],
+          "masterPx": [
+            779,
+            1800
+          ],
+          "macros": [
+            {
+              "n": 1,
+              "label": "sun disc",
+              "caption": "the sun disc at the shoulder, gilded in amber",
+              "src": "/garments/sun-temple-front-macro-1@1x.webp",
+              "nativePx": [
+                125,
+                175
+              ],
+              "px": [
+                313,
+                438
+              ],
+              "focus": [
+                0.685,
+                0.25
+              ],
+              "box": [
+                0.52,
+                0.15,
+                0.85,
+                0.35
+              ]
+            },
+            {
+              "n": 2,
+              "label": "temple, left",
+              "caption": "a temple gopuram in amber, four days of work",
+              "src": "/garments/sun-temple-front-macro-2@1x.webp",
+              "nativePx": [
+                163,
+                245
+              ],
+              "px": [
+                407,
+                612
+              ],
+              "focus": [
+                0.285,
+                0.75
+              ],
+              "box": [
+                0.07,
+                0.61,
+                0.5,
+                0.89
+              ]
+            },
+            {
+              "n": 3,
+              "label": "temple, right",
+              "caption": "its pair, stepped tier for tier down the hem",
+              "src": "/garments/sun-temple-front-macro-3@1x.webp",
+              "nativePx": [
+                171,
+                245
+              ],
+              "px": [
+                427,
+                612
+              ],
+              "focus": [
+                0.765,
+                0.75
+              ],
+              "box": [
+                0.54,
+                0.61,
+                0.99,
+                0.89
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}

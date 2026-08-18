@@ -1,0 +1,428 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   AAVARANA tokens
+
+   Palette is locked by the client's poster and must not be extended. The
+   differentiation has to come from type, grid and motion instead, so the
+   scales below are deliberately opinionated: one monumental display size, one
+   body size, one utility size, and nothing in between to reach for.
+--------------------------------------------------------------------------- */
+
+@theme {
+  --color-paper: #f0e6d4;
+  --color-sand: #e8d9c3;
+  --color-camel: #cfa46b;
+  --color-terracotta: #a8532f;
+  --color-olive: #5e6247;
+  --color-sage: #8e9179;
+  --color-clay: #b46a5b;
+  --color-ink: #372c24;
+
+  --font-display: var(--font-bodoni), Georgia, serif;
+  --font-body: var(--font-instrument), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-deva: var(--font-deva), serif;
+
+  /* Motion. Slow, weighted, never bouncy — no overshoot past 1 in any curve.
+     Anything eased in JS must import a matching curve from lib/easing, so DOM
+     and canvas motion never drift onto different shapes. */
+  --ease-drape: cubic-bezier(0.16, 0.84, 0.24, 1);
+  --ease-settle: cubic-bezier(0.32, 0.08, 0.06, 1);
+  --ease-lift: cubic-bezier(0.44, 0, 0.12, 1);
+  /* Viewport travel; slow at both ends. Mirrored by EASE_TRAVEL in JS. */
+  --ease-travel: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --radius-none: 0px;
+}
+
+@layer theme {
+  :root {
+    /* Hairlines are a single token so they can never drift apart. */
+    --hairline: color-mix(in srgb, var(--color-ink) 15%, transparent);
+    --hairline-strong: color-mix(in srgb, var(--color-ink) 32%, transparent);
+
+    /* The left gutter rail. Every page offsets by this, so it lives here
+       rather than being repeated as a magic number per layout. */
+    --rail: 5.25rem;
+
+    /* The fixed header. Same reasoning: the rail, the page and the sticky
+       panels all have to agree on where the top of the content is. */
+    --header: 5.75rem;
+
+    --measure: 34rem;
+  }
+
+  @media (width < 48rem) {
+    :root {
+      --rail: 0rem;
+      --header: 4.25rem;
+    }
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Base
+--------------------------------------------------------------------------- */
+
+/* Zero border-radius sitewide, enforced rather than remembered. Written
+   unlayered so it outranks Tailwind's rounded-* utilities without !important,
+   which would otherwise make the one sanctioned exception below impossible. */
+*,
+*::before,
+*::after {
+  border-radius: 0;
+}
+
+/* The single exception. The atelier lens is circular by specification, and it
+   is also the one place box-shadow is allowed. Both live behind this attribute
+   so the exception stays countable. */
+[data-round] {
+  border-radius: 50%;
+}
+
+html {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  -webkit-text-size-adjust: 100%;
+  /* The display face is meant to run past the right edge. `clip` crops it
+     without ever producing a horizontal scrollbar, and unlike `hidden` it does
+     not turn the root into a scroll container, so sticky positioning inside
+     still works. */
+  overflow-x: clip;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.7;
+  font-feature-settings: "kern";
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-terracotta);
+  color: var(--color-paper);
+}
+
+/* Focus. Terracotta, visible, and never removed. */
+:focus-visible {
+  outline: 2px solid var(--color-terracotta);
+  outline-offset: 3px;
+}
+
+/* Terracotta measures under 3:1 against the footer's ink background — the
+   palette's own note calls camel out for "rules on dark", so the ring uses
+   that instead on the one dark surface rather than staying visible in name
+   only. */
+footer :focus-visible {
+  outline-color: var(--color-camel);
+}
+
+/* ---------------------------------------------------------------------------
+   Type roles
+
+   Display is rationed: no more than four uses across the entire site. Track
+   them here so the count stays honest.
+     1. landing wordmark          2. header logotype (.t-wordmark)
+     3. collection title          4. garment name
+   The lookbook opener was the fifth; that page has been removed.
+--------------------------------------------------------------------------- */
+
+/* Monumental, but sized to sit inside the viewport rather than run past it —
+   at 26vw/24rem the full word ran to the physical edge on anything wider
+   than a laptop and lost its last letter to .bleed-r's clip. Brought down
+   again from 22vw/20rem: at that size the landing wordmark ran nearly
+   edge-to-edge and crowded into the hero's right-column illustrations
+   instead of leaving the open margin the reference design shows beside it. */
+.t-display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(3rem, 13vw, 11rem);
+  line-height: 0.8;
+  letter-spacing: -0.045em;
+  text-transform: lowercase;
+}
+
+/* ---------------------------------------------------------------------------
+   The wordmark's weave fill
+
+   The unfurling cloth veil was cut early — see Opening.tsx — but the one
+   piece of it worth keeping was the name reading as woven rather than
+   printed. Two repeating-linear-gradients stand in for warp and weft over a
+   camel ground, clipped to the letterforms; every colour is one already in
+   the locked palette, nothing new is introduced. This reads as a texture
+   fill rather than the smooth colour-blend the "no gradients" rule means to
+   rule out, so it is treated the same way the lens' box-shadow is: a single,
+   considered exception in service of the one signature moment.
+
+   weave-in plays once on load, the loom crossing the name left to right.
+   Under prefers-reduced-motion the global block above collapses it to its
+   end state, so the fill is simply there rather than watched.
+--------------------------------------------------------------------------- */
+/* Brown ground with black warp and weft. This was camel over ink and olive,
+   which read as gold rather than as brown; the ground is now terracotta and
+   both thread directions are ink, so the name is the two colours it is meant
+   to be. */
+.t-weave {
+  background-color: var(--color-terracotta);
+  background-image:
+    repeating-linear-gradient(90deg, var(--color-ink) 0 3px, transparent 3px 12px),
+    repeating-linear-gradient(0deg, var(--color-ink) 0 2px, transparent 2px 12px);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: weave-in 1.8s var(--ease-drape) both;
+}
+
+@keyframes weave-in {
+  from { clip-path: inset(0 100% 0 0); }
+  to   { clip-path: inset(0 0 0 0); }
+}
+
+/*
+  The logotype in the header.
+
+  Not .t-display: that is set at clamp(5rem, 26vw, 24rem) for the four
+  monumental appearances the brief rations, and because the type classes here
+  are written unlayered — deliberately, so they outrank Tailwind utilities —
+  a size utility on the element cannot bring it down. The header needs the
+  same face at a readable size, so it gets its own class rather than a
+  utility that silently loses.
+*/
+.t-wordmark {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.05rem, 2.2vw, 1.75rem);
+  line-height: 1;
+  letter-spacing: 0.005em;
+  text-transform: lowercase;
+}
+
+/* Clips the overrun without adding a horizontal scrollbar. */
+.bleed-r {
+  overflow-x: clip;
+}
+
+/* ---------------------------------------------------------------------------
+   Garment plate
+
+   The five plates do not share an aspect ratio — Elephant Grace and Sun Temple
+   lost real width to cropping the client's phone screenshots, so they are much
+   narrower (0.42) than Lotus and Peacock (0.72). Sizing the hero off the image
+   width alone made Elephant Grace 1.87x the viewport tall and pushed its price
+   and Add to Bag below the fold, while Peacock's sat on screen. So on desktop
+   the plate is bounded by HEIGHT and lets its width follow the ratio: every
+   garment now occupies the same vertical band regardless of how wide it was
+   photographed, and the narrow ones simply leave more room beside them.
+
+   The image still exactly fills this box, which matters — the lens samples the
+   master by assuming frame and image share a rectangle, and letterboxing here
+   would silently offset every magnified pixel.
+--------------------------------------------------------------------------- */
+.plate-frame {
+  width: 100%;
+  aspect-ratio: var(--plate-aspect);
+}
+
+/*
+  Height-driven on desktop, so every garment is reproduced at the same scale
+  no matter how wide its own cutout is — a narrow halter and a wide palazzo
+  stand the same height on the page, the way they would on a rail.
+
+  The cap was 44rem, which on a 1440px screen left the plate about 500px wide
+  in a 740px column: a band of empty paper between the garment and its
+  description that read as a layout fault rather than as margin. Raised until
+  the plate carries the column.
+*/
+@media (width >= 64rem) {
+  .plate-frame {
+    width: auto;
+    height: min(84vh, 54rem);
+    max-width: 100%;
+  }
+}
+
+/* Used where the display face has to stay legible — a garment name is the one
+   place cropping would read as a bug rather than as art direction, so this
+   size fits its column and wraps. The deliberate viewport crop is reserved for
+   .t-display on the landing opener. */
+.t-display-sm {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.5rem, 4.4vw, 4.25rem);
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+/* All labels, prices, sizes, numbers, captions. */
+/*
+  The utility face.
+
+  Raised from 10px to 11px and given a little weight. At 10px, set in a mono
+  face at 0.2em tracking and then dropped to 40-45% ink — which is how it was
+  used in well over a hundred places — it measured 2.8:1 against paper, well
+  under the 4.5:1 floor, and read as grey noise rather than as a label. The
+  houses this sits beside set their micro-type small and *dark*; the smallness
+  is the restraint, the colour is not where the restraint belongs.
+*/
+.t-label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1.4;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-weight: 500;
+}
+
+.t-body {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.7;
+  max-width: var(--measure);
+}
+
+/* One small line under each garment name. Devanagari needs more leading than
+   the latin faces or the matras collide with the line above. */
+.t-deva {
+  font-family: var(--font-deva);
+  font-size: 0.9375rem;
+  line-height: 2;
+  color: var(--color-olive);
+}
+
+/* ---------------------------------------------------------------------------
+   Primitives
+--------------------------------------------------------------------------- */
+
+.rule {
+  border: 0;
+  border-top: 1px solid var(--hairline);
+}
+
+/* Twelve columns, offset past the rail. Placement is asymmetric by hand at
+   each call site — there is no centred container helper on purpose. */
+.grid12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(0.75rem, 1.6vw, 1.75rem);
+  padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+}
+
+/* ---------------------------------------------------------------------------
+   The opening
+
+   Two animations, both one-shot, both CSS. A slow drift on the hero image so
+   the first screen is not a still, and the name and its line resolving once on
+   load. The reduced-motion block below collapses both to nothing, which is why
+   neither needs a JS guard: the end state is the readable state, so a reader
+   who has asked for stillness simply gets the finished frame immediately.
+--------------------------------------------------------------------------- */
+
+/*
+  The opening's small animation.
+
+  Each motif draws itself, rests while the others catch up, then clears and
+  starts again — a hand going over the same five marks. Long and slow on
+  purpose: at the size of a thumbprint this should read as something alive in
+  the corner of the eye, never as something demanding attention.
+*/
+/*
+  Rests drawn, not blank.
+
+  The first cut of this ran blank -> drawn -> blank with a long stagger, which
+  meant that at any given moment most of the row was invisible and the five
+  marks read as a broken graphic rather than as a set. Now each mark sits
+  finished for most of the loop, wipes away, and is redrawn — so the row is
+  always complete and a wave of redrawing simply travels along it.
+*/
+@keyframes sigil-draw {
+  0%,
+  58%  { stroke-dashoffset: 0; }
+  70%  { stroke-dashoffset: -1; }
+  70.01% { stroke-dashoffset: 1; }
+  88%,
+  100% { stroke-dashoffset: 0; }
+}
+
+@keyframes sigil-bob {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-0.3rem); }
+}
+
+.sigil-draw {
+  animation: sigil-draw 9s var(--ease-drape) infinite both;
+}
+
+.sigil-bob {
+  animation: sigil-bob 5.5s var(--ease-settle) infinite;
+}
+
+@keyframes hero-drift {
+  from { transform: scale(1.06); }
+  to   { transform: scale(1); }
+}
+
+@keyframes hero-rise {
+  from { opacity: 0; transform: translateY(0.9rem); }
+  to   { opacity: 1; transform: none; }
+}
+
+.hero-drift {
+  animation: hero-drift 9s var(--ease-drape) both;
+}
+
+.hero-rise {
+  animation: hero-rise 1.1s var(--ease-drape) both;
+}
+
+/* ---------------------------------------------------------------------------
+   The illustration cluster settling in
+
+   One animation on the group rather than four staggered ones: the temple,
+   lotus, branch and elephant are a single composition, so they arrive as a
+   single piece of paper being laid down — not as four things flying in.
+
+   It runs on the wrapper, never on the images themselves, because the
+   elephant carries its own translateY to stand it on the rule and an
+   animated transform on the same element would overwrite it.
+
+   Slower than hero-rise and slightly behind it, so the words land first and
+   the art follows. The reduced-motion block below collapses it to its end
+   state, which is the readable one.
+--------------------------------------------------------------------------- */
+@keyframes art-settle {
+  from {
+    opacity: 0;
+    transform: translateY(1.75rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.art-settle {
+  animation: art-settle 1.6s var(--ease-drape) 0.25s both;
+}
+
+.hero-rise-2 {
+  animation-delay: 0.22s;
+}
+
+.hero-rise-3 {
+  animation-delay: 0.4s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
