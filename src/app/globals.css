@@ -408,6 +408,44 @@ footer :focus-visible {
   animation: art-settle 1.6s var(--ease-drape) 0.25s both;
 }
 
+/* ---------------------------------------------------------------------------
+   The hero illustration cluster's width and visibility
+
+   Hand-written rather than Tailwind's `hidden w-[42%] lg:block`. This
+   project's build has already shown one arbitrary bracket-percentage
+   utility (`left-[34%]`) compile away to nothing on the exact same build
+   pipeline that ships this site, and the cluster's every child is sized as
+   a PERCENTAGE OF THIS WRAPPER — so if its own width utility went missing
+   in production the way that one did, the wrapper would auto-size to its
+   absolutely-positioned children instead, and the whole group would blow
+   out toward full width. A plain authored rule can't be dropped by a
+   utility scan, so the composition's one load-bearing dimension no longer
+   depends on one.
+--------------------------------------------------------------------------- */
+.hero-cluster {
+  display: none;
+  width: 42%;
+}
+
+@media (width >= 64rem) {
+  .hero-cluster {
+    display: block;
+  }
+}
+
+/* Same reasoning for the closing rule beneath it: held back from the right
+   on large screens so it stops before the elephant, and given the grid's
+   own gutter so it starts under the text rather than at the section edge. */
+.hero-rule-row {
+  padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+}
+
+@media (width >= 64rem) {
+  .hero-rule-row {
+    margin-right: 24%;
+  }
+}
+
 .hero-rise-2 {
   animation-delay: 0.22s;
 }

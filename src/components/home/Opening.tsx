@@ -53,11 +53,13 @@ export function Opening() {
       */}
       <div
         aria-hidden
-        className="art-settle pointer-events-none absolute right-0 z-0 hidden w-[42%] lg:block"
-        /* Bottom-anchored, and its height now comes from the elephant inside
-           rather than from the hero. Floor pushed past this block's own
-           bottom to land exactly on the rule's line: 4rem for the rule row's
-           top margin plus 1.5rem for half its height. */
+        className="art-settle hero-cluster pointer-events-none absolute right-0 z-0"
+        /* width and the hidden/lg:block toggle live in .hero-cluster
+           (globals.css) rather than as Tailwind utilities here — see the
+           comment there. Bottom-anchored, and its height now comes from the
+           elephant inside rather than from the hero. Floor pushed past this
+           block's own bottom to land exactly on the rule's line: 4rem for
+           the rule row's top margin plus 1.5rem for half its height. */
         style={{ bottom: "-5.5rem" }}
       >
         {/*
@@ -211,11 +213,11 @@ export function Opening() {
 
       {/* Closing rule, taken from the poster's own divider above its colour
           key: a four-petal mark at each end and the lotus ornament in the
-          middle. Padded to the grid's inset so it starts under the text
-          rather than out at the section edge, and held back from the right
-          on large screens so it stops before the elephant. Sits OUTSIDE the
-          block above so the elephant stands on its line. */}
-      <div className="relative z-10 mt-16 flex items-center gap-5 px-[clamp(1.25rem,4vw,3.5rem)] lg:mr-[24%]">
+          middle. Padding and the large-screen right margin live in
+          .hero-rule-row (globals.css) rather than as arbitrary Tailwind
+          values — see the comment by .hero-cluster. Sits OUTSIDE the block
+          above so the elephant stands on its line. */}
+      <div className="hero-rule-row relative z-10 mt-16 flex items-center gap-5">
           <Image
             unoptimized
             aria-hidden
