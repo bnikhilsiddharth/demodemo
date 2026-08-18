@@ -120,7 +120,7 @@ export function Opening() {
           width={840}
           height={800}
           className="absolute z-[2]"
-          style={{ left: "11%", bottom: "82%", width: "63%" }}
+          style={{ left: "17%", bottom: "77%", width: "60%" }}
         />
         <Image
           unoptimized
@@ -129,7 +129,7 @@ export function Opening() {
           width={432}
           height={920}
           className="absolute z-[3]"
-          style={{ left: "64%", bottom: "95%", width: "30%" }}
+          style={{ left: "69%", bottom: "87%", width: "28%" }}
         />
       </div>
 
