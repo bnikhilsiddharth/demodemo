@@ -111,7 +111,15 @@ export function Opening() {
           width={400}
           height={960}
           className="absolute z-[1]"
-          style={{ left: "2%", bottom: "68%", width: "25%" }}
+          /* All three of branch/temple/lotus dropped 25 percentage points
+             (of the cluster's own height, which is fixed by the elephant's
+             WIDTH and so does not shrink with a shorter viewport the way
+             the wordmark above it does): at a 1440x680 window lotus's top
+             was landing 34px above the header's bottom edge, i.e. under
+             it. Every element moves by the same amount, so nothing here
+             changes relative to anything else in the cluster — only its
+             clearance from the fixed-height header above it. */
+          style={{ left: "2%", bottom: "43%", width: "25%" }}
         />
         <Image
           unoptimized
@@ -120,7 +128,7 @@ export function Opening() {
           width={840}
           height={800}
           className="absolute z-[2]"
-          style={{ left: "17%", bottom: "77%", width: "60%" }}
+          style={{ left: "17%", bottom: "52%", width: "60%" }}
         />
         <Image
           unoptimized
@@ -129,7 +137,7 @@ export function Opening() {
           width={432}
           height={920}
           className="absolute z-[3]"
-          style={{ left: "69%", bottom: "87%", width: "28%" }}
+          style={{ left: "69%", bottom: "62%", width: "28%" }}
         />
       </div>
 
